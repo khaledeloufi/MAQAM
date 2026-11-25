@@ -207,7 +207,7 @@ window.MAQAM_DATA = (function () {
       short: 'تحميص هادئ وطحن مناسب للتحضير المقطّر، لفنجان صافٍ متوازن.',
       description:
         'قهوة مقطرة بخلطة مختارة تمنحك فنجاناً صافياً بنكهة متوازنة، مناسبة للتحضير المقطّر ولمحبي القهوة اليومية الهادئة.',
-      prices: { package: 850 },
+      prices: { package: 750 },
       weights: [PACKAGE_WEIGHT],
       customizable: false
     },
@@ -226,6 +226,24 @@ window.MAQAM_DATA = (function () {
       description:
         'مزيج راقي من القهوة الشقراء والمبيض الغني مضافاً إليه نكهة جوز الهند، التي تمنحك الشعور برفاهية ومتعة لا تتكرر.',
       prices: { 250: 530, 500: 1060, 1000: 2120 },
+      customizable: false
+    },
+    {
+      id: 'easy-coffee',
+      name: 'ايزي كوفي',
+      category: 'special',
+      categoryLabel: 'خلطات خاصة',
+      order: 10,
+      featured: false,
+      image: 'assets/img/products/easy-coffee-square.jpg',
+      imageWidth: 1000,
+      imageHeight: 1000,
+      frame: '#D5B9A5',
+      short: 'عبوة واحدة من إيزي كوفي بمذاق متوازن وتحضير بسيط في أي وقت.',
+      description:
+        'إيزي كوفي من مَقام، عبوة واحدة تجمع بين مذاق القهوة الغني وسهولة التحضير، لتحصل على كوبك المفضل بخطوات بسيطة في أي وقت.',
+      prices: { package: 700 },
+      weights: [PACKAGE_WEIGHT],
       customizable: false
     }
   ];
