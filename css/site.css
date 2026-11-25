@@ -1594,6 +1594,27 @@ body.is-ready .hero__aside {
   color: var(--gold-ink);
 }
 
+.breadcrumbs__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border: 1px solid rgba(185, 146, 92, 0.35);
+  border-radius: 999px;
+  background: rgba(185, 146, 92, 0.08);
+  color: var(--gold-ink);
+  font-weight: 500;
+}
+
+.breadcrumbs__back:hover {
+  background: rgba(185, 146, 92, 0.16);
+}
+
+.breadcrumbs__back .icon {
+  width: 14px;
+  height: 14px;
+}
+
 .breadcrumbs .sep {
   width: 4px;
   height: 4px;

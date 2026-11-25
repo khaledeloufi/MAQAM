@@ -785,6 +785,10 @@
 
     if (target.closest('[data-menu-open]')) { e.preventDefault(); openMenu(); return; }
     if (target.closest('[data-menu-close]')) { e.preventDefault(); closeMenu(); return; }
+    if (mobileMenu && mobileMenu.classList.contains('is-open') &&
+        !target.closest('#mobileMenu') && !target.closest('[data-menu-open]')) {
+      closeMenu(false);
+    }
     if (target.closest('[data-cart-open]')) { e.preventDefault(); openCart(); return; }
     if (target.closest('[data-cart-close]')) { e.preventDefault(); closeCart(); return; }
     if (target === drawerOverlay) { closeCart(); return; }
@@ -1019,7 +1023,7 @@
       e.preventDefault();
       doc.body.classList.add('is-leaving');
       veil.classList.add('is-active');
-      window.setTimeout(function () { window.location.href = url.href; }, 330);
+      window.setTimeout(function () { window.location.href = url.href; }, 140);
     });
   }
 

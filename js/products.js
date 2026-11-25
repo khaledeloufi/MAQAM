@@ -109,8 +109,42 @@
   const state = {
     filter: 'all',
     query: '',
-    sort: 'featured'
+    sort: 'featured',
+    scroll: 0
   };
+
+  const STATE_KEY = 'maqam_catalog_state_v1';
+
+  function saveState(extra) {
+    try {
+      sessionStorage.setItem(STATE_KEY, JSON.stringify(Object.assign({}, state, extra || {})));
+    } catch (_) { /* storage unavailable — navigation still works */ }
+  }
+
+  function loadState() {
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(STATE_KEY) || 'null');
+      if (!saved || typeof saved !== 'object') return;
+      if (['all', 'turkish', 'french', 'arabic', 'special'].indexOf(saved.filter) !== -1) {
+        state.filter = saved.filter;
+      }
+      if (typeof saved.query === 'string') state.query = saved.query.slice(0, 40);
+      if (['featured', 'price-asc', 'price-desc', 'name'].indexOf(saved.sort) !== -1) {
+        state.sort = saved.sort;
+      }
+      state.scroll = Math.max(0, Number(saved.scroll) || 0);
+    } catch (_) { /* ignore invalid saved state */ }
+  }
+
+  function syncControls() {
+    chips.forEach(function (chip) {
+      const active = chip.getAttribute('data-filter') === state.filter;
+      chip.classList.toggle('is-active', active);
+      chip.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+    if (searchInput) searchInput.value = state.query;
+    if (sortSelect) sortSelect.value = state.sort;
+  }
 
   function normalize(value) {
     return String(value || '')
@@ -176,6 +210,7 @@
         other.classList.toggle('is-active', active);
         other.setAttribute('aria-pressed', active ? 'true' : 'false');
       });
+      saveState();
       render();
     });
   });
@@ -183,6 +218,7 @@
   if (searchInput) {
     searchInput.addEventListener('input', function () {
       state.query = searchInput.value.slice(0, 40);
+      saveState();
       render();
     });
   }
@@ -191,6 +227,7 @@
     sortSelect.addEventListener('change', function () {
       const value = sortSelect.value;
       state.sort = ['featured', 'price-asc', 'price-desc', 'name'].indexOf(value) !== -1 ? value : 'featured';
+      saveState();
       render();
     });
   }
@@ -201,6 +238,7 @@
       state.filter = 'all';
       state.query = '';
       state.sort = 'featured';
+      state.scroll = 0;
       if (searchInput) searchInput.value = '';
       if (sortSelect) sortSelect.value = 'featured';
       chips.forEach(function (chip) {
@@ -208,10 +246,31 @@
         chip.classList.toggle('is-active', active);
         chip.setAttribute('aria-pressed', active ? 'true' : 'false');
       });
+      saveState();
       render();
       if (searchInput) searchInput.focus();
     });
   }
 
+  loadState();
+  syncControls();
   render();
+
+  /* Remember scroll position when opening a product so returning to the
+     catalogue lands exactly where the visitor left it. */
+  grid.addEventListener('click', function (e) {
+    const link = e.target.closest('a[href^="product.html"]');
+    if (link) saveState({ scroll: window.scrollY });
+  });
+
+  if (state.scroll > 0) {
+    const scrollToSaved = function () { window.scrollTo(0, state.scroll); };
+    if (document.readyState === 'complete') {
+      window.requestAnimationFrame(scrollToSaved);
+    } else {
+      window.addEventListener('load', function () { window.requestAnimationFrame(scrollToSaved); }, { once: true });
+    }
+    state.scroll = 0;
+    saveState();
+  }
 })();
